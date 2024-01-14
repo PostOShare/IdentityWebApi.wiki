@@ -14,6 +14,10 @@ The Identity Web API uses a SQL Server database to manipulate client data. API e
 2. Click create database and select Microsoft SQL Server
 3. The DB instance identifier should be IdentityPM
 4. Enter a username and a password to connect with the database
-
-<br><br/>
-<div text-align="center"><img src = "https://github.com/PostOShare/IdentityWebApi/assets/17848426/dc82dda1-6218-494a-a03a-6ebfb368e4fd" alt="config db" width="300px"/></div>
+<br/>
+<div align="center"><img src = "https://github.com/PostOShare/IdentityWebApi/assets/17848426/dc82dda1-6218-494a-a03a-6ebfb368e4fd" alt="config db" width="480px"/></div>
+5. Choose create database
+<br/><br/>
+The database that was created can be seen as follows:
+<br/><br/>
+<div align="center"><img src = "https://github.com/PostOShare/IdentityWebApi/assets/17848426/bb30ab3b-ae24-4b1f-b141-999cfd8fdc6a" alt="instanceofdb" width="480px"/></div>
