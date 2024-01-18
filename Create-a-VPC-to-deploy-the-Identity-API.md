@@ -1,6 +1,6 @@
-The following needs to be created before installing the SQL Server on RDS and deploying the Web API to AWS: a VPC, a Lambda function, and a HTTP API in AWS API Gateway. 
+A VPC needs to be created before installing the SQL Server on RDS and deploying the Web API to AWS. 
 
-The following are the steps to create these services.
+The following are the steps to create a VPC.
 
 1. Create a VPC with the following:
    * **Name** - (Enter a name)
