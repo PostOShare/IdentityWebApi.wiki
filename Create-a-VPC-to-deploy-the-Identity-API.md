@@ -3,18 +3,19 @@ A VPC needs to be created before installing the SQL Server on RDS and deploying 
 The following are the steps to create a VPC.
 
 1. Create a VPC with the following:
+   * **Resources to create** - VPC only
    * **Name** - (Enter a name)
-   * **IPv4 CIDR block** - 10.0.0.0/16
+   * **IPv4 CIDR block** - IPv4 CIDR manual input and for the input type 10.0.0.0/16
    * **IPv6 CIDR block** - No IPv6 CIDR block
    * **Tenancy** - Default
    * **Tags** - (Nothing to change)
-2. After the VPC is created, click Edit DNS hostnames in the Actions dropdown and set DNS hostnames to Enabled and click Save changes
+2. After the VPC is created, click Edit VPC settings in the Actions dropdown and choose Enable DNS hostnames and click Save changes
 3. Next create a public subnet and a private subnet with the following details and Click Create subnet:
    * VPC ID - (ID of the VPC in step 1)
    * Public subnet - 
      * **Subnet name** - (Enter a name)
      * **Availability Zone** - (select one AZ)
-     * **IPv4 CIDR block** - 10.0.0.0/24
+     * **IPv4 CIDR block** - 10.0.0.0/16
      * **IPv4 Subnet CIDR block** - 10.0.32.0/20
    * Private subnet - 
      * **Subnet name** - (Enter a name)
@@ -35,10 +36,10 @@ The following are the steps to create a VPC.
    * Click Add route and enter the following details and save the change:
       * **Destination** - 0.0.0.0/0
       * **Target** - Select NAT Gateway and then select the NAT gateway created above
-8. Within the VPC, create new route table for the public subnet with the following:
+8. Within the VPC, create a new route table for the public subnet with the following:
    * **Name** - (Enter a name)
    * **VPC** - (ID of the VPC in step 1)
-9. Click Add route and enter the following details and save the change:
+9. For the table created, click Edit routes in the Routes tab. Next click Add route and enter the following details and save the change:
    * **Destination** - 0.0.0.0/0
-   * **Target** - Select NAT Gateway and then select the NAT gateway created above
-10. Click Subnet Associations tab and Edit subnet associations in table created and select the public subnet and click Save  
+   * **Target** - Select Internet Gateway and then select the Internet gateway created above
+10. Click Subnet Associations tab and Edit subnet associations in table created and select the public subnet and click Save Associations
