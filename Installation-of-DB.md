@@ -11,39 +11,22 @@ The Identity Web API uses a SQL Server database to manipulate client data. API e
 ## [Configure Database](#configure)
 
 1. Log in to AWS console and search RDS
-2. Click create database and select Microsoft SQL Server
-3. The DB instance identifier should be IdentityPM
-4. Enter a username and a password to connect with the database
-<br/>
-<div align="center"><img src = "https://github.com/PostOShare/IdentityWebApi/assets/17848426/dc82dda1-6218-494a-a03a-6ebfb368e4fd" alt="config db" width="480px"/></div>
-5. Choose create database
+2. Click create database and select Standard create in Choose a database creation method
+3. Select Microsoft SQL Server in Engine type
+4. The DB instance identifier should be IdentityPM
+5. Enter a username and a password to connect with the database
+6. In the Virtual private cloud (VPC) select the VPC that was created
+7. Set Public access to Yes
+8. In VPC security group select Create New and enter a name for the security group
+9. Choose create database
 <br/><br/>
 The database that was created can be seen as follows:
 <br/><br/>
 <div align="center"><img src = "https://github.com/PostOShare/IdentityWebApi/assets/17848426/bb30ab3b-ae24-4b1f-b141-999cfd8fdc6a" alt="instanceofdb" width="480px"/></div>
 
 ## [Connect to database](#connecttodb)
-
-Before connecting to the database, make sure it could be accessed from a client outside the VPC.
-
-1. Click the database created and navigate to Connectivity & security tab.
-<br/><br/>
-<div align="center"><img src = "https://github.com/PostOShare/IdentityWebApi/assets/17848426/c19f9e3f-2711-44ae-bf9c-6149b541d494" alt="dbconfigconnectivity1" width="480px"/></div>
-<br/><br/>
-2. Check whether the Publicly accessible field is true
-<br/><br/>
-<div align="center"><img src = "https://github.com/PostOShare/IdentityWebApi/assets/17848426/484815da-ff36-4406-bced-d45536e69003" alt="dbconfigconnectivity2" width="480px"/></div>
-<br/><br/>
-3. If it is set to true, skip next steps. <br/>
-4. If it is set to false, click Modify at the top. Under Connectivity > Additional configuration select Publicly accessible option.
-<br/><br/>
-<div align="center"><img src = "https://github.com/PostOShare/IdentityWebApi/assets/17848426/3e01eb87-e527-418d-93db-b63a6e4b8cce" alt="dbconfigconnectivity3" width="480px"/></div>
-<br/><br/>
-5. Click Continue <br/>
-6. In the Schedule modifications, click Apply immediately and click Modify DB instance
-<br/><br/>
 Enable inbound traffic from MSSQL.
-<br/><br/>
+<br/>
 1. Click the database created and navigate to Connectivity & security tab
 <br/><br/>
 <div align="center"><img src = "https://github.com/PostOShare/IdentityWebApi/assets/17848426/c19f9e3f-2711-44ae-bf9c-6149b541d494" alt="dbconfigconnectivity1" width="480px"/></div>
