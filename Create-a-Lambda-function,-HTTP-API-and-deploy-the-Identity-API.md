@@ -1,6 +1,6 @@
-Before creating the Lambda function We need to create a new IAM (Identity and Access Management) role to enable it to execute in the VPC that was created.
+Before creating the Lambda function, create a IAM (Identity and Access Management) role to enable the function to execute in the VPC that was created.
 
-Create a new role in IAM with following settings:
+Create a new role in IAM with the following settings:
    * Search IAM and select Roles in the left menu
    * Click Create Role and enter the following details:
        * **Type of trusted entity** - AWS service
@@ -11,8 +11,8 @@ Create a new role in IAM with following settings:
 
 After the role has been added, a Lambda function should be created.
 
-Create a Lambda function with following settings:
-   * Search Lambda service
+Create a Lambda function with the following settings:
+   * Search Lambda
    * Click Create function and enter the following details:
        * Select the option Author from scratch
        * **Function name** - identity
@@ -26,7 +26,7 @@ Create a Lambda function with following settings:
   * In runtime settings, change the handler to IdentityWebAPI
 
 Then create a Http API in API Gateway with following:
-  * Search API Gateway service
+  * Search API Gateway
   * Click Build under HTTP API
   * Click the Add integration button and enter the following details:
       * Select Lambda
@@ -41,12 +41,14 @@ Then create a Http API in API Gateway with following:
       * Configure stages - Development and click Next.
    * Click Create
 
-Finally, deploy the API in the function.
-   * Add the RDS connection string with the server instance, database name, user id, and password to appsettings.json files
-      * IdentityWebApi/IdentityWebApi/appsettings.json 
-      * IdentityWebApi/EntityORM/appsettings.json
-   * In a command prompt go to the project root and run the following command to publish the API
+Finally, deploy the API cloned from the [IdentityWebApi Repository](https://github.com/PostOShare/IdentityWebApi) in the Lambda function.
+   * Add the RDS connection string of the instance of [Installation of DB](https://github.com/PostOShare/IdentityWebApi/wiki/Installation-of-DB) with the server instance, database name, user id, and password to appsettings.json files
+      * ConnectionDB key in `IdentityWebApi/IdentityWebApi/appsettings.json`
+        
+      * ConnectionDB key in `IdentityWebApi/EntityORM/appsettings.json`
+    
+   * In a command prompt go to the project root in the local system and run the following command to publish the API
      `dotnet publish -c Release --self-contained false -r linux-x64 -o publish`
-   * In the file explorer, go to the project's root and navigate to IdentityWebApi\IdentityWebApi\bin\Release\net6.0 
+   * In the file explorer, go to the project's root and navigate to `IdentityWebApi\IdentityWebApi\bin\Release\net6.0` folder
    * Select all the items and zip the items
-   * Go to the lambda function and in Upload from choose .zip file and choose the zip file that was created
+   * Go to the lambda function and in Upload from combo box choose .zip file and choose the zip file that was created
