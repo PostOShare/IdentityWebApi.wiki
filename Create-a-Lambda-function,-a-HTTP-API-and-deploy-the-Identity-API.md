@@ -47,6 +47,8 @@ Finally, deploy the API cloned from the [IdentityWebApi Repository](https://gith
         
       * ConnectionDB key in `IdentityWebApi/EntityORM/appsettings.json`
     
+      E.g.: Data Source = [Server name]; Initial Catalog = IdentityPM; User ID = [userid]; Password = [Password]
+
    * In a command prompt go to the project root in the local system and run the following command to publish the API
      `dotnet publish -c Release --self-contained false -r linux-x64 -o publish`
    * In the file explorer, go to the project's root and navigate to `IdentityWebApi\IdentityWebApi\bin\Release\net6.0` folder
