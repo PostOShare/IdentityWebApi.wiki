@@ -1,16 +1,8 @@
+The Identity Web API uses a SQL Server database hosted in RDS to manipulate client data. The [Lambda function](https://github.com/PostOShare/IdentityWebApi/wiki/Create-a-Lambda-function,-a-HTTP-API-and-deploy-the-Identity-API) created connects with the database in RDS. 
 
-# Table of Contents
+# Configure the database
 
-* [Configure Database](#configure)
-* [Connect to database](#connect-to-database)
-* [Create schema](#create-schema)
-
-
-The Identity Web API uses a SQL Server database to manipulate client data. API endpoints connect with a database in AWS RDS. 
-
-## [Configure Database](#configure)
-
-1. Log in to AWS console and search RDS
+1. Log in to AWS console and search RDS in Services
 2. Click create database and select Standard create in Choose a database creation method
 3. Select Microsoft SQL Server in Engine type
 4. The DB instance identifier should be IdentityPM
@@ -24,9 +16,10 @@ The database that was created can be seen as follows:
 <br/><br/>
 <div align="center"><img src = "https://github.com/PostOShare/IdentityWebApi/assets/17848426/bb30ab3b-ae24-4b1f-b141-999cfd8fdc6a" alt="instanceofdb" width="480px"/></div>
 
-## [Connect to database](#connecttodb)
-Enable inbound traffic from MSSQL.
-<br/>
+# Connect to the database
+
+Enable inbound traffic from SSMS.
+
 1. Click the database created and navigate to Connectivity & security tab
 <br/><br/>
 <div align="center"><img src = "https://github.com/PostOShare/IdentityWebApi/assets/17848426/c19f9e3f-2711-44ae-bf9c-6149b541d494" alt="dbconfigconnectivity1" width="480px"/></div>
@@ -45,7 +38,7 @@ Enable inbound traffic from MSSQL.
 <div align="center"><img src = "https://github.com/PostOShare/IdentityWebApi/assets/17848426/c393abae-3c2d-46db-a834-b064a39d5f23" alt="dbconfigsgroup3" width="480px"/></div>
 <br/><br/>
 
-Finally, click the database created and navigate to Connectivity & security tab. Copy the endpoint.
+Finally, click the database created and navigate to the Connectivity & security tab. Copy the endpoint.
 <br/><br/>
 <div align="center"><img src = "https://github.com/PostOShare/IdentityWebApi/assets/17848426/4fde58c3-89c4-4567-bd0d-cbdedb6441e8" alt="dbconfigconnectivity4" width="480px"/></div>
 <br/><br/>
@@ -57,14 +50,16 @@ Open SSMS and set the connection as follows:
 * Username: Username from [Configure](#configure) <br/>
 * Password: Password from [Configure](#configure) <br/>
 
-Click Connect
+Click Connect.
 
 <br/><br/>
 <div align="center"><img src = "https://github.com/PostOShare/IdentityWebApi/assets/17848426/ea720c9b-ad26-4bfb-995c-945a8feaf0d7" alt="dbconfig" width="480px"/></div>
 <br/><br/>
 
-## [Create schema](#create)
+# Create schema
 
 Open the [DB Creation.sql](https://github.com/PostOShare/IdentityWebApi/blob/dev/Database%20Script/DB%20Creation.sql) file.
 
 Click Execute.
+
+Finally, click the database created and navigate to the Connectivity & security tab. Set Public access to No.
