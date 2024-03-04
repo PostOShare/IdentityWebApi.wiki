@@ -20,7 +20,7 @@ Within the VPC, an internet gateway and a NAT gateway needs to be created. The f
    * Private subnet - 
      * **Subnet name** - (Enter a name)
      * **Availability Zone** - (select the same AZ)
-     * **IPv4 CIDR block** - 10.0.0.0/24
+     * **IPv4 CIDR block** - 10.0.0.0/16
      * **IPv4 Subnet CIDR block** - 10.0.64.0/20   
 4. Next within the VPC, create an internet gateway with the following:
    * **Name tag** - (Enter a name)
