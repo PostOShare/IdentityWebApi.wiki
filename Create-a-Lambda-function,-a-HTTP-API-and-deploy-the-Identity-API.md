@@ -42,15 +42,16 @@ Then create a Http API in API Gateway with following:
    * Click Create
 
 Finally, deploy the API cloned from the [IdentityWebApi Repository](https://github.com/PostOShare/IdentityWebApi) in the Lambda function.
-   * Add the RDS connection string of the instance of [Installation of DB](https://github.com/PostOShare/IdentityWebApi/wiki/Installation-of-DB) with the server instance, database name, user id, and password to appsettings.json files
+   * Add the RDS connection string of the instance of [Installation of DB](https://github.com/PostOShare/IdentityWebApi/wiki/Installation-of-DB) with the server instance, database name, user id, and password to ```appsettings.json``` and ```eformsettings.json``` files
       * ConnectionDB key in `IdentityWebApi/IdentityWebApi/appsettings.json`
         
-      * ConnectionDB key in `IdentityWebApi/EntityORM/appsettings.json`
+      * ConnectionDB key in `IdentityWebApi/EntityORM/eformsettings.json`
     
       E.g.: Data Source = [Server name]; Initial Catalog = IdentityPM; User ID = [userid]; Password = [Password]
 
-   * In a command prompt go to the project root in the local system and run the following command to publish the API
+   * In a command prompt go to the project root in the local system and navigate to `IdentityWebApi\IdentityWebApi` and run the following command to 
+     publish the API
      `dotnet publish -c Release --self-contained false -r linux-x64 -o publish`
-   * In the file explorer, go to the project's root and navigate to `IdentityWebApi\IdentityWebApi\bin\Release\net6.0` folder
+   * In the file explorer, go to the project's root and navigate to `IdentityWebApi\IdentityWebApi\publish` folder
    * Select all the items and zip the items
    * Go to the lambda function and in Upload from combo box choose .zip file and choose the zip file that was created
